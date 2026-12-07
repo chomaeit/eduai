@@ -492,7 +492,7 @@
 
     function finish(correct, fbClass, fbText){
       answered = true;
-      if(correct){ score += 20; correctCount++; }
+      if(correct){ score += 25; correctCount++; }
       var fb = document.getElementById('feedback');
       fb.className = 'feedback show ' + fbClass;
       fb.textContent = fbText;
@@ -562,12 +562,12 @@
     quizBody.style.display = 'none';
     resultBox.classList.add('show');
     qIndex = questions.length; updateProgress();
-    var stars = score >= 80 ? '⭐⭐⭐' : (score >= 40 ? '⭐⭐☆' : '⭐☆☆');
+    var stars = score >= 100 ? '⭐⭐⭐' : (score >= 60 ? '⭐⭐☆' : '⭐☆☆');
     document.getElementById('resultStars').textContent = stars;
     document.getElementById('resultScore').textContent = score + '점 · 점수 문제 ' + SCORED + '개 중 ' + correctCount + '개 맞혔어요';
     var title, msg;
-    if(score >= 80){ title='완벽해요! 싱글벙글 박사!'; msg='이제 친구들과 가족에게 ‘싱글벙글’ 뜻을 자신 있게 알려줄 수 있어요.'; }
-    else if(score >= 40){ title='참 잘했어요!'; msg='조금만 더 보면 완벽해요. 헷갈린 부분은 만화를 다시 한 번 넘겨 보세요.'; }
+    if(score >= 100){ title='완벽해요! 싱글벙글 박사!'; msg='이제 친구들과 가족에게 ‘싱글벙글’ 뜻을 자신 있게 알려줄 수 있어요.'; }
+    else if(score >= 60){ title='참 잘했어요!'; msg='조금만 더 보면 완벽해요. 헷갈린 부분은 만화를 다시 한 번 넘겨 보세요.'; }
     else { title='괜찮아요, 다시 해 봐요!'; msg='만화 3장과 6장을 다시 보면 뜻이 쏙쏙 들어올 거예요.'; }
     document.getElementById('resultTitle').textContent = title;
     document.getElementById('resultMsg').textContent = msg;
