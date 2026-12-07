@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>순우리말 탐험대 - 100개 단어</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF8EC;
+    --bg2:#FFF1D6;
+    --card:#FFFFFF;
+    --ink:#2B2118;
+    --muted:#6B5D4F;
+    --line:#F0DFC2;
+    --amber:#F59E0B;
+    --amber-dark:#D97706;
+    --amber-soft:#FEF3C7;
+    --teal:#0F766E;
+    --teal-soft:#CCFBF1;
+    --coral:#EA580C;
+    --coral-soft:#FFEDD5;
+    --pink:#DB2777;
+    --pink-soft:#FCE7F3;
+    --green:#15803D;
+    --green-soft:#DCFCE7;
+    --sky:#0284C7;
+    --sky-soft:#E0F2FE;
+    --shadow:0 10px 30px rgba(120,72,0,.12);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1C1917;
+      --bg2:#292524;
+      --card:#292524;
+      --ink:#FAF5EC;
+      --muted:#D6CFC4;
+      --line:#44403C;
+      --amber-soft:#451A03;
+      --teal-soft:#042F2E;
+      --coral-soft:#431407;
+      --pink-soft:#500724;
+      --green-soft:#052E16;
+      --sky-soft:#082F49;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Noto Sans KR", system-ui, -apple-system, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font-family:inherit; cursor:pointer}
+  button, [role="button"], a.chip, a.word-card{min-height:44px}
+  .wrap{max-width:880px; margin:0 auto; padding:20px 16px 56px}
+
+  /* Hero */
+  .hero{text-align:center; padding:28px 16px 4px}
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--teal); color:#fff;
+    font-weight:700; font-size:13px; letter-spacing:.02em;
+    padding:7px 14px; border-radius:999px;
+  }
+  .hero h1{
+    font-family:"Jua","Noto Sans KR",sans-serif; font-weight:400;
+    font-size:clamp(34px,7vw,54px); line-height:1.15;
+    margin:16px 0 6px; letter-spacing:-.01em;
+  }
+  .hero h1 .accent{color:var(--amber-dark); white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .hero h1 .accent{color:var(--amber)} }
+  .hero p{color:var(--muted); font-size:16px; margin:8px auto 0; max-width:560px}
+
+  .progress-card{
+    margin:22px auto 0; max-width:640px;
+    background:var(--card); border:2px solid var(--line);
+    border-radius:var(--radius); padding:18px 20px;
+    box-shadow:var(--shadow); text-align:left;
+  }
+  .progress-top{display:flex; justify-content:space-between; align-items:baseline; gap:12px}
+  .progress-top strong{font-size:17px}
+  .progress-top span{color:var(--muted); font-size:14px; font-weight:700; white-space:nowrap}
+  .progress{height:12px; background:var(--bg2); border-radius:999px; overflow:hidden; margin:12px 0 10px; border:1px solid var(--line)}
+  .progress-bar{height:100%; width:3%; background:var(--teal); border-radius:999px}
+  .legend{display:flex; flex-wrap:wrap; gap:8px 16px; font-size:13.5px; color:var(--muted); font-weight:600}
+  .legend .dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:1px}
+  .dot.done{background:var(--green)} .dot.making{background:var(--amber)} .dot.todo{background:var(--line); border:1px solid var(--muted)}
+
+  /* Search & filter */
+  .tools{margin:26px auto 0; max-width:640px}
+  .search{
+    width:100%; font-family:inherit; font-size:17px; font-weight:600; color:var(--ink);
+    background:var(--card); border:2px solid var(--line); border-radius:16px;
+    padding:13px 16px; min-height:52px;
+  }
+  .search::placeholder{color:var(--muted); font-weight:500}
+  .search:focus{outline:none; border-color:var(--amber)}
+  .filters{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; justify-content:center}
+  .chip{
+    border:2px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:999px; padding:9px 16px; font-size:14.5px; font-weight:700;
+    display:inline-flex; align-items:center; text-decoration:none;
+  }
+  .chip[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:#fff}
+  .result-count{text-align:center; color:var(--muted); font-size:14px; font-weight:700; margin:14px 0 0; min-height:22px}
+  .no-result{
+    display:none; text-align:center; color:var(--muted); font-size:16px; font-weight:600;
+    background:var(--card); border:2px dashed var(--line); border-radius:var(--radius);
+    padding:28px 16px; margin-top:20px;
+  }
+  .no-result.show{display:block}
+
+  /* Group nav */
+  .group-nav{margin:26px 0 2px}
+  .group-nav h2{
+    font-family:"Jua","Noto Sans KR",sans-serif; font-weight:400; font-size:22px; margin:0 0 10px;
+  }
+  .group-nav .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .group-nav a.chip{background:var(--bg2)}
+
+  /* Groups */
+  .group{margin-top:34px; scroll-margin-top:16px}
+  .group-head{display:flex; gap:14px; align-items:flex-start; margin-bottom:14px}
+  .group-icon{
+    flex:0 0 52px; width:52px; height:52px; border-radius:14px;
+    display:grid; place-items:center; font-size:26px;
+  }
+  .g1 .group-icon{background:var(--amber-soft)} .g2 .group-icon{background:var(--coral-soft)}
+  .g3 .group-icon{background:var(--pink-soft)}  .g4 .group-icon{background:var(--sky-soft)}
+  .g5 .group-icon{background:var(--amber-soft)} .g6 .group-icon{background:var(--teal-soft)}
+  .g7 .group-icon{background:var(--green-soft)}.g8 .group-icon{background:var(--pink-soft)}
+  .g9 .group-icon{background:var(--coral-soft)}.g10 .group-icon{background:var(--sky-soft)}
+  .g11 .group-icon{background:var(--teal-soft)}.g12 .group-icon{background:var(--amber-soft)}
+  .g13 .group-icon{background:var(--green-soft)}.g14 .group-icon{background:var(--pink-soft)}
+  .group-head h2{
+    font-family:"Jua","Noto Sans KR",sans-serif; font-weight:400;
+    font-size:25px; margin:0; line-height:1.25;
+  }
+  .group-head h2 .count{font-size:16px; color:var(--muted); font-family:"Noto Sans KR",sans-serif; font-weight:700}
+  .group-head p{margin:3px 0 0; color:var(--muted); font-size:14.5px}
+
+  .word-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:10px}
+  @media (max-width:560px){ .word-grid{grid-template-columns:1fr 1fr} }
+  .word-card{
+    display:flex; flex-direction:column; gap:7px;
+    background:var(--card); border:2px solid var(--line); border-radius:16px;
+    padding:13px 14px; text-decoration:none; color:var(--ink);
+  }
+  .word-card:active{transform:scale(.99)}
+  .word-top{display:flex; justify-content:space-between; align-items:center; gap:8px}
+  .word-num{font-size:12.5px; font-weight:900; color:var(--muted); letter-spacing:.03em}
+  .word-name{
+    font-family:"Jua","Noto Sans KR",sans-serif; font-weight:400;
+    font-size:23px; line-height:1.2; word-break:keep-all;
+  }
+  .status{
+    align-self:flex-start; font-size:12.5px; font-weight:800;
+    padding:4px 10px; border-radius:999px; line-height:1.35;
+  }
+  .status.done{background:var(--green-soft); color:var(--green)}
+  .status.making{background:var(--amber-soft); color:var(--amber-dark)}
+  .status.todo{background:var(--bg2); color:var(--muted)}
+  @media (prefers-color-scheme: dark){
+    .status.making{color:var(--amber)}
+    .status.done{color:#86EFAC}
+  }
+  .word-card.is-done{border-color:var(--teal)}
+  .word-card.is-done .word-num{color:var(--teal)}
+  .word-card.is-making{border-color:var(--amber)}
+  .word-card[hidden]{display:none}
+  .group[hidden]{display:none}
+
+  /* Lesson pages (lesson1 ~ lesson100) */
+  #listView[hidden], .lesson[hidden]{display:none}
+  .lesson{margin-top:6px}
+  .back-btn{
+    border:2px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:999px; padding:10px 18px; font-size:15px; font-weight:800;
+  }
+  .lesson-card{
+    margin-top:14px; background:var(--card); border:2px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:28px 22px 30px; text-align:center;
+  }
+  .lesson-top{display:flex; justify-content:center; align-items:center; gap:10px; flex-wrap:wrap}
+  .lesson-num{font-size:14px; font-weight:900; color:var(--muted); letter-spacing:.03em}
+  .lesson-word{
+    font-family:"Jua","Noto Sans KR",sans-serif; font-weight:400;
+    font-size:clamp(42px,10vw,64px); line-height:1.15; margin:12px 0 6px; word-break:keep-all;
+  }
+  .lesson-group{margin:0; font-size:17px; font-weight:800; color:var(--teal)}
+  @media (prefers-color-scheme: dark){ .lesson-group{color:#5EEAD4} }
+  .lesson-desc{margin:6px 0 0; color:var(--muted); font-size:15px}
+  .lesson-note{
+    margin:20px auto 0; max-width:480px;
+    background:var(--bg2); border:2px dashed var(--line); border-radius:16px;
+    padding:18px 16px; font-size:16px; font-weight:600;
+  }
+  .lesson-nav{display:flex; justify-content:space-between; gap:10px; margin-top:16px}
+  .nav-btn{
+    flex:1; max-width:48%; border:2px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:14px; padding:12px 10px; font-size:15px; font-weight:800; word-break:keep-all;
+  }
+
+  footer{text-align:center; color:var(--muted); font-size:13.5px; margin-top:44px}
+  footer strong{color:var(--ink)}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="listView">
+
+  <header class="hero">
+    <span class="badge">🌿 순우리말 탐험대</span>
+    <h1>순우리말 <span class="accent">100개 단어</span></h1>
+    <p>우주와 하니와 함께 배우는 순우리말 100개예요.<br>비슷한 낱말끼리 모아 두었으니, 단어를 누르면 그 단어의 학습 페이지로 가요.</p>
+
+    <div class="progress-card">
+      <div class="progress-top"><strong>탐험 진행 상황</strong><span>100개 중 3개 배웠어요</span></div>
+      <div class="progress"><div class="progress-bar"></div></div>
+      <div class="legend">
+        <span><span class="dot done"></span>배웠어요 3개</span>
+        <span><span class="dot making"></span>만드는 중 1개</span>
+        <span><span class="dot todo"></span>준비 중 96개</span>
+      </div>
+    </div>
+
+    <div class="tools">
+      <input class="search" id="search" type="search" placeholder="🔍 배우고 싶은 단어를 찾아보세요" aria-label="단어 검색" />
+      <div class="filters" role="group" aria-label="상태별 보기">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">전체 100개</button>
+        <button type="button" class="chip" data-filter="done" aria-pressed="false">⭐ 배웠어요</button>
+        <button type="button" class="chip" data-filter="making" aria-pressed="false">✏️ 만드는 중</button>
+        <button type="button" class="chip" data-filter="todo" aria-pressed="false">🌱 준비 중</button>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <nav class="group-nav" aria-label="무리별 바로 가기">
+    <h2>🧭 무리별로 보기</h2>
+    <div class="chips" id="groupNav"></div>
+  </nav>
+
+  <main id="groups"></main>
+
+  <div class="no-result" id="noResult">찾는 단어가 없어요. 다른 단어를 검색해 보세요. 🌱</div>
+
+  <footer>
+    <strong>순우리말 탐험대</strong> · 우주(형)와 하니(동생)가 100개 단어를 하나씩 탐험해요.<br>
+    지금까지 나온 편 — 1편 여우비 · 2편 미리내 · 3편 도란도란
+  </footer>
+</div><!-- /listView -->
+
+  <section class="lesson" id="lessonView" hidden aria-label="단어 학습 페이지">
+    <button type="button" class="back-btn" id="lessonBack">← 단어 목록으로 돌아가기</button>
+    <div class="lesson-card">
+      <div class="lesson-top">
+        <span class="lesson-num" id="lessonNum"></span>
+        <span class="status" id="lessonStatus"></span>
+      </div>
+      <h2 class="lesson-word" id="lessonWord"></h2>
+      <p class="lesson-group" id="lessonGroup"></p>
+      <p class="lesson-desc" id="lessonDesc"></p>
+      <div id="lessonBody"></div>
+    </div>
+    <nav class="lesson-nav" aria-label="이전 단어와 다음 단어">
+      <button type="button" class="nav-btn" id="prevLesson"></button>
+      <button type="button" class="nav-btn" id="nextLesson"></button>
+    </nav>
+  </section>
+</div>
+
+<script>
+(function(){
+  var WORDS = ["도란도란","오순도순","알콩달콩","옹기종기","두근두근","싱글벙글","방글방글","생글생글","함박웃음","시무룩","울먹울먹","토라지다","서운하다","뿌듯하다","흐뭇하다","설레다","살갑다","안쓰럽다","짓궂다","어리둥절","허둥지둥","갈팡질팡","부랴부랴","허겁지겁","어슬렁어슬렁","기웃기웃","살금살금","엉금엉금","아장아장","뒤뚱뒤뚱","종종걸음","데굴데굴","꼼지락꼼지락","쭈뼛쭈뼛","꾸벅꾸벅","끄덕끄덕","갸우뚱","뒤적뒤적","쪼르르","우르르","시끌벅적","와글와글","재잘재잘","소곤소곤","사뿐사뿐","몽글몽글","말랑말랑","보들보들","까슬까슬","오돌토돌","울퉁불퉁","알록달록","울긋불긋","반짝반짝","일렁일렁","아롱아롱","사각사각","바스락바스락","포근하다","아늑하다","여우비","소나기","가랑비","보슬비","이슬비","함박눈","눈꽃","꽃샘추위","산들바람","실바람","높새바람","윤슬","미리내","노을","너울","물보라","샛별","새벽","한나절","이튿날","그저께","모레","엊그제","나들이","마중","배웅","손길","품앗이","어깨동무","길잡이","새내기","아름드리","둘레","언저리","보금자리","어울리다","어루만지다","아끼다","보람","슬기"];
+  /* 완료: 편 번호 / 만드는 중: 콘티 확인 대기 */
+  var DONE = {1:"3편", 61:"1편", 73:"2편"};
+  var MAKING = {2:true};
+  /* 이미 만들어진 학습 페이지는 그 페이지로 바로 연결 (없으면 lessonN.html) */
+  var LINKS = {1:"lesson1.html"};
+
+  var GROUPS = [
+    {icon:"💬", name:"다정하게 이야기해요", desc:"모여서 정답게 이야기하는 소리와 모습이에요.", words:[1,2,3,4,43,44]},
+    {icon:"🔊", name:"왁자지껄 소리", desc:"여럿이 모이면 나는 크고 신나는 소리예요.", words:[39,40,41,42]},
+    {icon:"😄", name:"기쁘고 설레는 마음", desc:"마음이 기쁘고 두근거릴 때 쓰는 말이에요.", words:[5,6,7,8,9,14,15,16,17,99]},
+    {icon:"😢", name:"속상한 마음", desc:"마음이 아프고 서운할 때 쓰는 말이에요.", words:[10,11,12,13,18]},
+    {icon:"🤪", name:"정신없는 모습", desc:"어리둥절하고 바쁘게 허둥대는 모습이에요.", words:[19,20,21,22,23,24]},
+    {icon:"🚶", name:"걷는 모습", desc:"발걸음과 걷는 모양을 나타내는 말이에요.", words:[25,26,27,28,29,30,31]},
+    {icon:"🙌", name:"몸짓과 작은 움직임", desc:"몸을 작게 움직이는 모습을 나타내는 말이에요.", words:[32,33,34,35,36,37,38,45]},
+    {icon:"✋", name:"만져 보는 느낌", desc:"손으로 만지면 느껴지는 느낌이에요.", words:[46,47,48,49,50,51,59,60]},
+    {icon:"✨", name:"모양과 소리", desc:"눈으로 보고 귀로 듣는 모양과 소리예요.", words:[52,53,54,55,56,57,58]},
+    {icon:"🌧️", name:"비와 눈, 날씨", desc:"하늘에서 내리는 비와 눈을 나타내는 말이에요.", words:[61,62,63,64,65,66,67,68]},
+    {icon:"🌈", name:"하늘·바람·바다", desc:"하늘과 바람, 물결이 만드는 풍경이에요.", words:[69,70,71,72,73,74,75,76,77]},
+    {icon:"🕐", name:"때를 나타내는 말", desc:"어제와 오늘, 내일을 가리키는 말이에요.", words:[78,79,80,81,82,83]},
+    {icon:"🏡", name:"우리 둘레의 말", desc:"나들이 길과 우리 둘레에서 만나는 말이에요.", words:[84,92,93,94,95]},
+    {icon:"🤝", name:"사람과 마음을 잇는 말", desc:"사람 사이의 정과 마음을 나타내는 말이에요.", words:[85,86,87,88,89,90,91,96,97,98,100]}
+  ];
+
+  function statusOf(n){
+    if(DONE[n]) return "done";
+    if(MAKING[n]) return "making";
+    return "todo";
+  }
+  function statusLabel(n){
+    if(DONE[n]) return "⭐ 배웠어요 · " + DONE[n];
+    if(MAKING[n]) return "✏️ 만드는 중";
+    return "🌱 준비 중";
+  }
+
+  var groupsEl = document.getElementById('groups');
+  var navEl = document.getElementById('groupNav');
+  var html = "", navHtml = "";
+  GROUPS.forEach(function(g, gi){
+    var id = "group" + (gi + 1);
+    navHtml += '<a class="chip" href="#' + id + '">' + g.icon + " " + g.name + "</a>";
+    html += '<section class="group g' + (gi + 1) + '" id="' + id + '" data-group="' + id + '">'
+      + '<div class="group-head"><div class="group-icon" aria-hidden="true">' + g.icon + '</div>'
+      + '<div><h2>' + g.name + ' <span class="count">' + g.words.length + '개</span></h2><p>' + g.desc + "</p></div></div>"
+      + '<div class="word-grid">';
+    g.words.forEach(function(n){
+      var st = statusOf(n);
+      html += '<a class="word-card is-' + st + '" href="' + (LINKS[n] || ("#lesson-" + n)) + '" data-word="' + WORDS[n - 1] + '" data-status="' + st + '" aria-label="' + n + '번 단어 ' + WORDS[n - 1] + ' 학습 페이지로 가기">'
+        + '<span class="word-top"><span class="word-num">' + n + '번</span><span aria-hidden="true">' + (st === "done" ? "⭐" : st === "making" ? "✏️" : "") + "</span></span>"
+        + '<span class="word-name">' + WORDS[n - 1] + "</span>"
+        + '<span class="status ' + st + '">' + statusLabel(n) + "</span></a>";
+    });
+    html += "</div></section>";
+  });
+  groupsEl.innerHTML = html;
+  navEl.innerHTML = navHtml;
+
+  /* Search & status filter */
+  var searchEl = document.getElementById('search');
+  var resultCount = document.getElementById('resultCount');
+  var noResult = document.getElementById('noResult');
+  var filterBtns = document.querySelectorAll('.filters .chip');
+  var activeFilter = "all";
+
+  function applyFilter(){
+    var q = searchEl.value.trim();
+    var shown = 0;
+    document.querySelectorAll('.group').forEach(function(sec){
+      var anyVisible = false;
+      sec.querySelectorAll('.word-card').forEach(function(card){
+        var matchText = !q || card.getAttribute('data-word').indexOf(q) !== -1;
+        var matchStatus = activeFilter === "all" || card.getAttribute('data-status') === activeFilter;
+        var visible = matchText && matchStatus;
+        card.hidden = !visible;
+        if(visible){ anyVisible = true; shown++; }
+      });
+      sec.hidden = !anyVisible;
+    });
+    navEl.parentElement.style.display = (q || activeFilter !== "all") ? "none" : "";
+    if(q || activeFilter !== "all"){
+      resultCount.textContent = "찾은 단어 " + shown + "개";
+    } else {
+      resultCount.textContent = "";
+    }
+    noResult.classList.toggle('show', shown === 0);
+  }
+  searchEl.addEventListener('input', applyFilter);
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      activeFilter = btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? "true" : "false"); });
+      applyFilter();
+    });
+  });
+
+  /* Lesson pages: lesson1 ~ lesson100, one page per word (#lesson-N) */
+  var GROUP_OF = {};
+  GROUPS.forEach(function(g){ g.words.forEach(function(n){ GROUP_OF[n] = g; }); });
+
+  var listView = document.getElementById('listView');
+  var lessonView = document.getElementById('lessonView');
+  var currentLesson = 0;
+
+  function fillLesson(n){
+    currentLesson = n;
+    var g = GROUP_OF[n];
+    var st = statusOf(n);
+    document.getElementById('lessonNum').textContent = n + "번 단어";
+    var stEl = document.getElementById('lessonStatus');
+    stEl.className = "status " + st;
+    stEl.textContent = statusLabel(n);
+    document.getElementById('lessonWord').textContent = WORDS[n - 1];
+    document.getElementById('lessonGroup').textContent = g.icon + " " + g.name + " 무리";
+    document.getElementById('lessonDesc').textContent = g.desc;
+    var body = "";
+    if(st === "done"){
+      body = '<p class="lesson-note">⭐ 이 단어는 탐험을 마쳤어요. ' + DONE[n] + '에서 배운 단어예요.</p>';
+    } else if(st === "making"){
+      body = '<p class="lesson-note">✏️ 지금 이 단어의 학습 페이지를 만들고 있어요. 조금만 기다려 주세요.</p>';
+    } else {
+      body = '<p class="lesson-note">🌱 아직 준비 중이에요. 우주와 하니가 곧 이 단어를 탐험하러 와요.</p>';
+    }
+    document.getElementById('lessonBody').innerHTML = body;
+    var prev = document.getElementById('prevLesson');
+    var next = document.getElementById('nextLesson');
+    prev.style.visibility = n > 1 ? "visible" : "hidden";
+    next.style.visibility = n < 100 ? "visible" : "hidden";
+    if(n > 1) prev.textContent = "← " + (n - 1) + "번 " + WORDS[n - 2];
+    if(n < 100) next.textContent = (n + 1) + "번 " + WORDS[n] + " →";
+  }
+
+  function showLesson(n){
+    fillLesson(n);
+    listView.hidden = true;
+    lessonView.hidden = false;
+    window.scrollTo(0, 0);
+  }
+  function showList(){
+    lessonView.hidden = true;
+    listView.hidden = false;
+  }
+  function goLesson(n){
+    if(n < 1 || n > 100) return;
+    if(LINKS[n]){ location.href = LINKS[n]; return; }
+    if(location.hash === "#lesson-" + n){ showLesson(n); }
+    else { location.hash = "lesson-" + n; }
+  }
+  function route(){
+    var m = /^#lesson-(\d+)$/.exec(location.hash);
+    if(m){
+      var n = parseInt(m[1], 10);
+      if(n >= 1 && n <= 100 && !LINKS[n]){ showLesson(n); return; }
+    }
+    showList();
+  }
+  window.addEventListener('hashchange', route);
+  document.getElementById('lessonBack').addEventListener('click', function(){
+    if(location.hash){ location.hash = ""; } else { showList(); }
+  });
+  document.getElementById('prevLesson').addEventListener('click', function(){ goLesson(currentLesson - 1); });
+  document.getElementById('nextLesson').addEventListener('click', function(){ goLesson(currentLesson + 1); });
+  route();
+})();
+</script>
+</body>
+</html>
