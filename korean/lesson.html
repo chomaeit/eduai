@@ -91,7 +91,7 @@
   .progress-top strong{font-size:17px}
   .progress-top span{color:var(--muted); font-size:14px; font-weight:700; white-space:nowrap}
   .progress{height:12px; background:var(--bg2); border-radius:999px; overflow:hidden; margin:12px 0 10px; border:1px solid var(--line)}
-  .progress-bar{height:100%; width:14%; background:var(--teal); border-radius:999px}
+  .progress-bar{height:100%; width:19%; background:var(--teal); border-radius:999px}
   .legend{display:flex; flex-wrap:wrap; gap:8px 16px; font-size:13.5px; color:var(--muted); font-weight:600}
   .legend .dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:1px}
   .dot.done{background:var(--green)} .dot.making{background:var(--amber)} .dot.todo{background:var(--line); border:1px solid var(--muted)}
@@ -229,12 +229,12 @@
     <p>우주와 하니와 함께 배우는 순우리말 100개예요.<br>비슷한 낱말끼리 모아 두었으니, 단어를 누르면 그 단어의 학습 페이지로 가요.</p>
 
     <div class="progress-card">
-      <div class="progress-top"><strong>탐험 진행 상황</strong><span>100개 중 14개 배웠어요</span></div>
+      <div class="progress-top"><strong>탐험 진행 상황</strong><span>100개 중 19개 배웠어요</span></div>
       <div class="progress"><div class="progress-bar"></div></div>
       <div class="legend">
-        <span><span class="dot done"></span>배웠어요 8개</span>
+        <span><span class="dot done"></span>배웠어요 19개</span>
         <span><span class="dot making"></span>만드는 중 0개</span>
-        <span><span class="dot todo"></span>준비 중 86개</span>
+        <span><span class="dot todo"></span>준비 중 81개</span>
       </div>
     </div>
 
@@ -288,10 +288,10 @@
 (function(){
   var WORDS = ["도란도란","오순도순","알콩달콩","옹기종기","두근두근","싱글벙글","방글방글","생글생글","함박웃음","시무룩","울먹울먹","토라지다","서운하다","뿌듯하다","흐뭇하다","설레다","살갑다","안쓰럽다","짓궂다","어리둥절","허둥지둥","갈팡질팡","부랴부랴","허겁지겁","어슬렁어슬렁","기웃기웃","살금살금","엉금엉금","아장아장","뒤뚱뒤뚱","종종걸음","데굴데굴","꼼지락꼼지락","쭈뼛쭈뼛","꾸벅꾸벅","끄덕끄덕","갸우뚱","뒤적뒤적","쪼르르","우르르","시끌벅적","와글와글","재잘재잘","소곤소곤","사뿐사뿐","몽글몽글","말랑말랑","보들보들","까슬까슬","오돌토돌","울퉁불퉁","알록달록","울긋불긋","반짝반짝","일렁일렁","아롱아롱","사각사각","바스락바스락","포근하다","아늑하다","여우비","소나기","가랑비","보슬비","이슬비","함박눈","눈꽃","꽃샘추위","산들바람","실바람","높새바람","윤슬","미리내","노을","너울","물보라","샛별","새벽","한나절","이튿날","그저께","모레","엊그제","나들이","마중","배웅","손길","품앗이","어깨동무","길잡이","새내기","아름드리","둘레","언저리","보금자리","어울리다","어루만지다","아끼다","보람","슬기"];
   /* 완료: 편 번호 / 만드는 중: 없음 */
-  var DONE = {1:"3편", 2:"4편", 3:"5편", 4:"6편", 5:"7편", 6:"8편", 7:"9편", 8:"10편", 9:"11편", 10:"12편", 11:"13편", 12:"14편", 61:"1편", 73:"2편"};
+  var DONE = {1:"3편", 2:"4편", 3:"5편", 4:"6편", 5:"7편", 6:"8편", 7:"9편", 8:"10편", 9:"11편", 10:"12편", 11:"13편", 12:"14편", 13:"15편", 14:"16편", 15:"17편", 16:"18편", 17:"19편", 61:"1편", 73:"2편"};
   var MAKING = {};
   /* 이미 만들어진 학습 페이지는 그 페이지로 바로 연결 (없으면 페이지 내 학습 보기) */
-  var LINKS = {1:"lesson1.html",2:"lesson2.html",3:"lesson3.html",4:"lesson4.html",5:"lesson5.html",6:"lesson6.html",7:"lesson7.html",8:"lesson8.html",9:"lesson9.html",10:"lesson10.html",11:"lesson11.html",12:"lesson12.html",61:"lesson61.html",73:"lesson73.html"};
+  var LINKS = {1:"lesson1.html",2:"lesson2.html",3:"lesson3.html",4:"lesson4.html",5:"lesson5.html",6:"lesson6.html",7:"lesson7.html",8:"lesson8.html",9:"lesson9.html",10:"lesson10.html",11:"lesson11.html",12:"lesson12.html",13:"lesson13.html",14:"lesson14.html",15:"lesson15.html",16:"lesson16.html",17:"lesson17.html",61:"lesson61.html",73:"lesson73.html"};
 
   var GROUPS = [
     {icon:"💬", name:"다정하게 이야기해요", desc:"모여서 정답게 이야기하는 소리와 모습이에요.", words:[1,2,3,4,43,44]},
